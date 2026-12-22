@@ -1,1 +1,2 @@
 approller   https://stab.ing/git/approller       ing.stab.AppRoller.yml
+gamestack   https://stab.ing/git/gamestack       ing.stab.gamestack.yml
