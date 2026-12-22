@@ -2,6 +2,7 @@
 import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 files = []
@@ -11,8 +12,13 @@ for raw in Path("apps.txt").read_text(encoding="utf-8").splitlines():
         continue
     name, url, manifest = line.split()
     source = Path("sources") / name
-    shutil.rmtree(source, ignore_errors=True)
-    subprocess.run(["git", "clone", "--quiet", url, source], check=True)
+    for attempt in range(3):
+        shutil.rmtree(source, ignore_errors=True)
+        if subprocess.run(["git", "clone", "--quiet", url, source]).returncode == 0:
+            break
+        if attempt == 2:
+            raise SystemExit(f"could not clone {url}")
+        time.sleep(5)
     tag = subprocess.run(
         ["git", "-C", source, "describe", "--tags", "--abbrev=0"],
         check=True,
