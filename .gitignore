@@ -1,0 +1,6 @@
+/repo/
+/artifact.tar
+/.flatpak-builder/
+/build/
+__pycache__/
+*.pyc
