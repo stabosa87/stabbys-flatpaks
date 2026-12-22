@@ -5,6 +5,8 @@ import subprocess
 import time
 from pathlib import Path
 
+env = {**os.environ, "OPENSSL_CONF": str(Path(__file__).with_name("openssl.cnf"))}
+
 files = []
 for raw in Path("apps.txt").read_text(encoding="utf-8").splitlines():
     line = raw.strip()
@@ -14,7 +16,7 @@ for raw in Path("apps.txt").read_text(encoding="utf-8").splitlines():
     source = Path("sources") / name
     for attempt in range(3):
         shutil.rmtree(source, ignore_errors=True)
-        if subprocess.run(["git", "clone", "--quiet", url, source]).returncode == 0:
+        if subprocess.run(["git", "clone", "--quiet", url, source], env=env).returncode == 0:
             break
         if attempt == 2:
             raise SystemExit(f"could not clone {url}")
