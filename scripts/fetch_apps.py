@@ -28,6 +28,11 @@ for raw in Path("apps.txt").read_text(encoding="utf-8").splitlines():
         text=True,
     ).stdout.strip()
     subprocess.run(["git", "-C", source, "checkout", "--quiet", tag], check=True)
+    subprocess.run(
+        ["git", "-C", source, "submodule", "update", "--init", "--recursive"],
+        check=True,
+        env=env,
+    )
     files.append((source / manifest).as_posix())
 
 with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
