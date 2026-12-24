@@ -1,6 +1,6 @@
-# My flatpak's
+# Stabby's flatpaks
 
-This repo is a automatically updating flatpak repository for all of my projects.
+This repo is a automatically updating flatpak repository.
 
 Please submit pr's to add to the build sentence! scripts/dictionary.txt
 
