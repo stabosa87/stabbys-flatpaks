@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{{ app.name }} - stabbys-flatpaks</title>
+        <link rel="icon" href="favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" href="favicon.png">
+        <link rel="stylesheet" href="style.css">
+        <script>document.documentElement.classList.add('js');</script>
+    </head>
+    <body>
+        <main class="page">
+            <a class="back-button" href="index.html">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#back"></use></svg>
+                <span>All apps</span>
+            </a>
+
+            <section class="app-icon">
+                {% if app.icon %}
+                    <span class="app-icon-large"><img src="icons/{{ app.id }}.png" alt=""></span>
+                {% endif %}
+                <h1 class="title-1">{{ app.name }}</h1>
+                {% if app.version %}<span class="version-badge">{{ app.version }}</span>{% endif %}
+                <p class="app-developer">{{ app.developer or "-" }}</p>
+                <p class="app-summary">{{ app.summary }}</p>
+                <div class="tags">
+                    {% for category in app.categories %}<span class="tag">{{ category }}</span>{% endfor %}
+                </div>
+            </section>
+
+            <section class="group">
+                <div class="boxed-list download-list">
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">Install</div>
+                            <code class="row-subtitle">{{ app.install_cmd }}</code>
+                        </div>
+                        <button class="suggested js-only" type="button" data-copy="{{ app.install_cmd }}">Copy</button>
+                    </div>
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">Download .flatpak</div>
+                            <div class="row-subtitle">{{ app.bundles[0].name }}</div>
+                        </div>
+                        <details class="dropdown">
+                            <summary class="dropdown-toggle">
+                                <span>Download</span>
+                                <svg class="dropdown-chevron" viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+                            </summary>
+                            <div class="dropdown-menu">
+                                {% for bundle in app.bundles %}
+                                    <a class="dropdown-item" href="{{ bundle.path }}" download title="{{ bundle.name }}">
+                                        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#download"></use></svg>
+                                        <span>{{ bundle.arch }}</span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="group">
+                <h2 class="group-title">About</h2>
+                <div class="boxed-list">
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">About this app</div>
+                            <div class="row-subtitle">{{ app.paragraphs|join(" ") or "No description." }}</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="group">
+                <h2 class="group-title">Permissions</h2>
+                <div class="boxed-list">
+                    {% for permission in app.permissions %}
+                        <div class="row">
+                            <svg class="permission-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+                            <div class="row-text"><div class="row-title">{{ permission }}</div></div>
+                        </div>
+                    {% else %}
+                        <div class="row"><div class="row-text"><div class="row-subtitle">No special permissions requested.</div></div></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="group">
+                <h2 class="group-title">Details</h2>
+                <div class="boxed-list">
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">App ID</div></div>
+                        <code class="row-value">{{ app.id }}</code>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Version</div></div>
+                        <span class="row-value">{{ app.version or "-" }}</span>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">License</div></div>
+                        <span class="row-value">{{ app.license or "-" }}</span>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Runtime</div></div>
+                        <span class="row-value">{{ app.runtime or "-" }}</span>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Branch</div></div>
+                        <span class="row-value">{{ app.branch }}</span>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Developer</div></div>
+                        <span class="row-value">{{ app.developer or "-" }}</span>
+                    </div>
+                    <div class="row">
+                        <div class="row-text"><div class="row-title">Homepage</div></div>
+                        {% if app.homepage %}
+                            <a class="row-value" href="{{ app.homepage }}" target="_blank" rel="noopener">{{ app.homepage }}</a>
+                        {% else %}
+                            <span class="row-value">-</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+
+            <p class="updated">Last updated {{ updated }}{% if sentence %}<br>"{{ sentence }}"{% endif %}</p>
+        </main>
+
+        <script>
+            document.addEventListener('click', function (event) {
+                var button = event.target.closest('button[data-copy]');
+                if (!button) return;
+                var text = button.getAttribute('data-copy');
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        var label = button.textContent;
+                        button.textContent = 'Copied';
+                        setTimeout(function () { button.textContent = label; }, 1200);
+                    });
+                }
+            });
+
+        </script>
+    </body>
+</html>

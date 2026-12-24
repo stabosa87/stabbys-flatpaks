@@ -1,0 +1,322 @@
+@mixin button($background, $foreground, $hover) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 14px;
+    border: 0;
+    border-radius: var(--button-radius);
+    background: $background;
+    color: $foreground;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.1s ease;
+    &:hover {
+        background: $hover;
+        text-decoration: none;
+    }
+    svg { width: 16px; height: 16px; }
+}
+
+@mixin card-surface {
+    background: var(--card-bg-color);
+    box-shadow: var(--shadow);
+}
+
+@mixin icon-frame($size, $radius) {
+    display: grid;
+    place-items: center;
+    width: $size;
+    height: $size;
+    border-radius: $radius;
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+
+@mixin fill-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@mixin pill($padding-y) {
+    display: inline-block;
+    padding: $padding-y 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Adwaita Sans";
+    src: url("fonts/AdwaitaSans-Regular.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Adwaita Sans";
+    src: url("fonts/AdwaitaSans-Italic.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light dark;
+    --window-bg-color: #fafafb;
+    --window-fg-color: rgba(0, 0, 6, 0.8);
+    --view-bg-color: #ffffff;
+    --card-bg-color: #ffffff;
+    --card-fg-color: rgba(0, 0, 6, 0.8);
+    --card-shade-color: rgba(0, 0, 6, 0.07);
+    --popover-bg-color: #ffffff;
+    --popover-fg-color: rgba(0, 0, 6, 0.8);
+    --separator-color: rgba(0, 0, 6, 0.1);
+    --accent-bg-color: #3584e4;
+    --accent-fg-color: #ffffff;
+    --accent-color: #1c71d8;
+    --button-bg-color: rgba(0, 0, 6, 0.08);
+    --button-hover-color: rgba(0, 0, 6, 0.13);
+    --button-active-color: rgba(0, 0, 6, 0.19);
+    --dim-opacity: 0.55;
+    --font-family: "Adwaita Sans", sans-serif;
+    --font-size-base: 11pt;
+    --font-size-small: 9pt;
+    --spacing-xs: 6px;
+    --spacing-s: 9px;
+    --spacing-m: 12px;
+    --spacing-l: 18px;
+    --card-radius: 12px;
+    --button-radius: 9px;
+    --shadow: 0 0 0 1px rgba(0, 0, 6, 0.03), 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --window-bg-color: #222226;
+        --window-fg-color: #ffffff;
+        --view-bg-color: #1d1d20;
+        --card-bg-color: rgba(255, 255, 255, 0.08);
+        --card-fg-color: #ffffff;
+        --card-shade-color: rgba(0, 0, 6, 0.36);
+        --popover-bg-color: #36363a;
+        --popover-fg-color: #ffffff;
+        --separator-color: rgba(255, 255, 255, 0.08);
+        --accent-color: #78aeed;
+        --button-bg-color: rgba(255, 255, 255, 0.1);
+        --button-hover-color: rgba(255, 255, 255, 0.15);
+        --button-active-color: rgba(255, 255, 255, 0.22);
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--window-bg-color);
+    color: var(--window-fg-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: normal;
+}
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+}
+code, pre, kbd {
+    font-family: "Adwaita Mono", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+}
+h1, h2, h3 { margin: 0; line-height: normal; }
+
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 22px 18px 46px;
+}
+.title-1 { font-weight: 800; font-size: 181%; letter-spacing: -0.01em; }
+.stabbys-flatpaks {
+    position: relative;
+    top: 36px;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 22px;
+    img {
+        display: block;
+        width: 500px;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.group { margin-top: var(--spacing-l); }
+.group-title {
+    margin: 0 0 6px;
+    padding: var(--spacing-xs) 2px;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+}
+
+.boxed-list {
+    @include card-surface;
+    color: var(--card-fg-color);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+}
+.row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+    min-height: 54px;
+    padding: 0 var(--spacing-m);
+    border-bottom: 1px solid var(--card-shade-color);
+    color: var(--card-fg-color);
+    text-decoration: none;
+    &:last-child { border-bottom: 0; }
+}
+a.row:hover { background: var(--button-bg-color); text-decoration: none; }
+.row-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    padding-block: var(--spacing-xs);
+}
+.row-title {
+    font-size: var(--font-size-base);
+    color: var(--card-fg-color);
+    overflow-wrap: break-word;
+}
+.row-subtitle {
+    font-size: var(--font-size-small);
+    opacity: var(--dim-opacity);
+    color: var(--card-fg-color);
+    overflow-wrap: break-word;
+}
+.row-icon {
+    @include icon-frame(40px, 9px);
+    img { @include fill-image; }
+}
+.chevron { width: 16px; height: 16px; color: var(--card-fg-color); opacity: var(--dim-opacity); flex: 0 0 auto; }
+.suggested,
+.button {
+    @include button(var(--accent-bg-color), var(--accent-fg-color), var(--accent-color));
+    min-width: 34px;
+    margin: 0;
+}
+.js-only { display: none; }
+.js .js-only { display: inline-flex; }
+.download-list { overflow: visible; }
+.dropdown { position: relative; }
+.dropdown-toggle {
+    @include button(var(--button-bg-color), var(--window-fg-color), var(--button-hover-color));
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+}
+.dropdown-chevron {
+    width: 12px;
+    height: 12px;
+    transform: rotate(90deg);
+}
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 10;
+    min-width: 170px;
+    padding: 6px;
+    background: var(--popover-bg-color);
+    color: var(--popover-fg-color);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 6, 0.05), 0 2px 8px 2px rgba(0, 0, 6, 0.12), 0 6px 20px 4px rgba(0, 0, 6, 0.08);
+}
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+    &:hover { background: var(--button-bg-color); text-decoration: none; }
+    svg { width: 16px; height: 16px; flex: 0 0 auto; opacity: var(--dim-opacity); }
+}
+
+.back-button {
+    @include button(transparent, var(--window-fg-color), var(--button-bg-color));
+    margin-left: -14px;
+}
+
+.app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 6px 0 20px;
+}
+.app-icon-large {
+    @include icon-frame(112px, 24px);
+    @include card-surface;
+    margin-bottom: 12px;
+    img { @include fill-image; }
+}
+.version-badge {
+    @include pill(1px);
+    margin-top: 8px;
+    background: color-mix(in srgb, var(--accent-bg-color) 14%, transparent);
+    color: var(--accent-color);
+}
+.app-developer {
+    margin: 4px 0 0;
+    opacity: 0.65;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+.app-summary {
+    margin: 8px 0 0;
+    max-width: 35em;
+    opacity: 0.7;
+}
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+.tag {
+    @include pill(2px);
+    background: var(--card-bg-color);
+    box-shadow: 0 0 0 1px var(--separator-color);
+    color: var(--card-fg-color);
+}
+.permission-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.row-value {
+    opacity: var(--dim-opacity);
+    font-size: var(--font-size-small);
+    text-align: right;
+    overflow-wrap: anywhere;
+    flex-shrink: 1;
+}
+.updated {
+    margin-top: 22px;
+    text-align: center;
+    opacity: 0.6;
+    font-size: var(--font-size-small);
+}
+
+@media (max-width: 600px) {
+    .page { padding: 16px 12px 34px; }
+}

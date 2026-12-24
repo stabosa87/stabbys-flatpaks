@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Stabbys Flatpaks</title>
+        <link rel="icon" href="favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" href="favicon.png">
+        <link rel="stylesheet" href="style.css">
+        <script>document.documentElement.classList.add('js');</script>
+    </head>
+    <body>
+        <main class="page">
+            <div class="stabbys-flatpaks">
+                <img src="stabbyflatpaks.png" alt="stabbys-flatpaks">
+            </div>
+
+            <section class="group">
+                <h2 class="group-title">Repository</h2>
+                <div class="boxed-list">
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">Add this repository</div>
+                            <code class="row-subtitle">flatpak remote-add --user --if-not-exists stabby https://flat.stab.ing/index.flatpakrepo</code>
+                        </div>
+                        <button class="suggested js-only" type="button" data-copy="flatpak remote-add --user --if-not-exists stabby https://flat.stab.ing/index.flatpakrepo">Copy</button>
+                    </div>
+                    <div class="row">
+                        <div class="row-text">
+                            <div class="row-title">Repository file</div>
+                            <div class="row-subtitle">index.flatpakrepo</div>
+                        </div>
+                        <a class="button" href="index.flatpakrepo" download>
+                            <svg viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#download"></use></svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="group">
+                <h2 class="group-title">Apps</h2>
+                <div class="boxed-list">
+                    {% for app in apps %}
+                        <a class="row" href="{{ app.id }}.html">
+                            {% if app.icon %}
+                                <span class="row-icon"><img src="icons/{{ app.id }}.png" alt=""></span>
+                            {% endif %}
+                            <div class="row-text">
+                                <div class="row-title">{{ app.name }}</div>
+                                <div class="row-subtitle">{{ app.summary }}</div>
+                            </div>
+                            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><use href="icons.svg#chevron"></use></svg>
+                        </a>
+                    {% else %}
+                        <div class="row"><div class="row-text"><div class="row-subtitle">No apps yet.</div></div></div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <p class="updated">Last updated {{ updated }}{% if sentence %}<br>"{{ sentence }}"{% endif %}</p>
+        </main>
+
+        <script>
+            document.addEventListener('click', function (event) {
+                var button = event.target.closest('button[data-copy]');
+                if (!button) return;
+                var text = button.getAttribute('data-copy');
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        var label = button.textContent;
+                        button.textContent = 'Copied';
+                        setTimeout(function () { button.textContent = label; }, 1200);
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

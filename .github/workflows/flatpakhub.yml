@@ -18,7 +18,12 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arch: [x86_64, aarch64]
     container:
       image: ghcr.io/andyholmes/flatter/gnome:master
       options: --privileged
@@ -26,8 +31,8 @@ jobs:
       - name: Checkout hub
         uses: actions/checkout@v7
 
-      - name: Install GPG
-        run: dnf install -y gnupg2
+      - name: Install tools
+        run: dnf install -y gnupg2 ostree python3-jinja2 sassc
 
       - name: Import GPG key
         id: gpg
@@ -43,17 +48,23 @@ jobs:
         uses: andyholmes/flatter@main
         with:
           files: ${{ steps.apps.outputs.files }}
+          arch: ${{ matrix.arch }}
           gpg-sign: ${{ steps.gpg.outputs.fingerprint }}
           flatpak-builder-args: |
             --install-deps-from=flathub
 
-      - name: Generate app page
+      - name: Generate app pages
+        if: ${{ matrix.arch == 'aarch64' }}
+        env:
+          GPG_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
         run: python3 scripts/make_site.py
 
       - name: Configure GitHub Pages
+        if: ${{ matrix.arch == 'aarch64' }}
         uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
+        if: ${{ matrix.arch == 'aarch64' }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: repo
