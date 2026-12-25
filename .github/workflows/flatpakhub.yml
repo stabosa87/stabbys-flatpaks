@@ -41,17 +41,34 @@ jobs:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
 
       - name: Fetch apps at latest tag
-        id: apps
         run: python3 scripts/fetch_apps.py
 
-      - name: Build Flatpak repository
-        uses: andyholmes/flatter@main
+      - name: Restore repository cache
+        uses: actions/cache/restore@v4
         with:
-          files: ${{ steps.apps.outputs.files }}
-          arch: ${{ matrix.arch }}
-          gpg-sign: ${{ steps.gpg.outputs.fingerprint }}
-          flatpak-builder-args: |
-            --install-deps-from=flathub
+          path: repo
+          key: flatpak-repo-${{ steps.gpg.outputs.fingerprint }}-${{ github.run_id }}-${{ matrix.arch }}
+          restore-keys: |
+            flatpak-repo-${{ steps.gpg.outputs.fingerprint }}-
+
+      - name: Cache flatpak-builder state
+        uses: actions/cache@v4
+        with:
+          path: .flatpak-builder
+          key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('sources/**/*.yml', 'sources/**/*.yaml', 'sources/**/*.json') }}
+          restore-keys: |
+            flatpak-builder-${{ matrix.arch }}-
+
+      - name: Build Flatpak repository
+        env:
+          GPG_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
+        run: python3 scripts/build.py ${{ matrix.arch }}
+
+      - name: Save repository cache
+        uses: actions/cache/save@v4
+        with:
+          path: repo
+          key: flatpak-repo-${{ steps.gpg.outputs.fingerprint }}-${{ github.run_id }}-${{ matrix.arch }}
 
       - name: Generate app pages
         if: ${{ matrix.arch == 'aarch64' }}
