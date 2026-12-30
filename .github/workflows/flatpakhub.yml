@@ -71,17 +71,14 @@ jobs:
           key: flatpak-repo-${{ steps.gpg.outputs.fingerprint }}-${{ github.run_id }}-${{ matrix.arch }}
 
       - name: Generate app pages
-        if: ${{ matrix.arch == 'aarch64' }}
         env:
           GPG_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
         run: python3 scripts/make_site.py
 
       - name: Configure GitHub Pages
-        if: ${{ matrix.arch == 'aarch64' }}
         uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        if: ${{ matrix.arch == 'aarch64' }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: repo
